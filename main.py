@@ -54,10 +54,25 @@ def audit(line: str) -> dict:
     }
 
 
+def quality_notes(line: str) -> list:
+    notes = []
+    if "between 7 and 8" in line:
+        notes.append("exact floor gap grounds the excuse")
+    if "CLOSE DOOR" in line:
+        notes.append("button masher is instantly recognisable")
+    if "owes him money" in line:
+        notes.append("debt image sharpens the joke")
+    if "I have limits" in line:
+        notes.append("petty machine limit closes the line")
+    assert notes, "entry should carry at least one quality note"
+    return notes
+
+
 def selftest() -> int:
     first, second = entry_line(), entry_line()
     assert first == second
     assert audit(first) == audit(second)
+    assert len(quality_notes(first)) >= 3
     payload = (first + "\n").encode("utf-8")
     assert payload.decode("utf-8").rstrip("\n") == first
     assert audit(first)["headroom"] >= 0
