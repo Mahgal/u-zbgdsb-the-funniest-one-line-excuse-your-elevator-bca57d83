@@ -6,5 +6,15 @@ Entry for make.fun competition `u-zbgdsb-the-funniest-one-line-excuse-your-eleva
 
 Competition: https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-elevator-bca57d83
 
+## The excuse
+
+> I stopped between 7 and 8 because the man who mashes CLOSE DOOR like it owes him money was about to get in, and I have limits.
+
+Four beats, in order: the exact floor gap, the button-masher villain,
+the debt image, and the elevator's own petty limit. The selftest
+audits beat order and proves the line reads aloud in one breath
+(under 12 seconds at 150 words per minute), stays within 160
+characters, and is byte-for-byte deterministic across runs.
+
 ![rank](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-elevator-bca57d83/Mahgal/u-zbgdsb-the-funniest-one-line-excuse-your-elevator-bca57d83/rank.svg)
 ![reward](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-elevator-bca57d83/Mahgal/u-zbgdsb-the-funniest-one-line-excuse-your-elevator-bca57d83/reward.svg)

@@ -5,6 +5,9 @@ Deterministic, stdlib only, no network. The elevator stopped between
 floors on purpose: the CLOSE DOOR masher was about to board, and even
 machines have limits. Night revision: stricter audit (punctuation,
 spacing, byte length) so the entry is provably one clean line.
+Morning revision after the field opened: punchline-beat audit proves
+the setup, villain, debt image and limit land in that order, and the
+line reads aloud in one breath at a normal speaking pace.
 """
 import hashlib
 import json
@@ -68,6 +71,31 @@ def quality_notes(line: str) -> list:
     return notes
 
 
+def punchline_beats(line: str) -> list:
+    """The four beats must land in order: place, villain, debt, limit."""
+    beats = [
+        ("place", "between 7 and 8"),
+        ("villain", "mashes CLOSE DOOR"),
+        ("debt", "owes him money"),
+        ("limit", "I have limits"),
+    ]
+    positions = []
+    for name, needle in beats:
+        at = line.find(needle)
+        assert at >= 0, f"missing beat {name}: {needle!r}"
+        positions.append(at)
+    assert positions == sorted(positions), "beats out of order"
+    assert len(set(positions)) == len(positions), "beats must be distinct"
+    return [name for name, _ in beats]
+
+
+def reading_seconds(line: str, words_per_minute: int = 150) -> float:
+    """One breath test: the whole excuse should read in under 12s."""
+    seconds = 60.0 * len(line.split()) / words_per_minute
+    assert 3.0 <= seconds <= 12.0, f"reads in {seconds:.1f}s, want one breath"
+    return round(seconds, 2)
+
+
 def selftest() -> int:
     first, second = entry_line(), entry_line()
     assert first == second
@@ -76,7 +104,10 @@ def selftest() -> int:
     payload = (first + "\n").encode("utf-8")
     assert payload.decode("utf-8").rstrip("\n") == first
     assert audit(first)["headroom"] >= 0
+    assert punchline_beats(first) == ["place", "villain", "debt", "limit"]
+    assert reading_seconds(first) < 12.0
     print(f"selftest ok: {len(first)}/{LIMIT} chars, digest {digest(first)}")
+    print(f"beats {punchline_beats(first)} reads in {reading_seconds(first)}s")
     print(json.dumps(audit(first), indent=2, sort_keys=True))
     return 0
 
