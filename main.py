@@ -96,6 +96,35 @@ def reading_seconds(line: str, words_per_minute: int = 150) -> float:
     return round(seconds, 2)
 
 
+def delivery_audit(line: str) -> dict:
+    """Stage-direction audit: the excuse must land when spoken aloud.
+
+    A deadpan elevator voice needs one confession, exactly one natural
+    pause, no tongue-twister word, and the petty limit saved for the
+    final clause so the laugh arrives last, not in the middle.
+    """
+    clauses = [part.strip() for part in line.rstrip(".").split(",")]
+    assert len(clauses) == 2, f"want confession then limit; got {clauses}"
+    confession, limit = clauses
+    assert confession.startswith("I stopped between"), "confess first"
+    assert "CLOSE DOOR" in confession, "confession names the button"
+    assert limit == "and I have limits", "limit clause must close the line"
+    words = line.replace(",", " ").rstrip(".").split()
+    longest = max(words, key=len)
+    assert len(longest) <= 8, f"tongue twister: {longest}"
+    pauses = line.count(",")
+    assert pauses == 1, f"deadpan needs one pause, got {pauses}"
+    shout = [word for word in words if word.isupper() and len(word) > 1]
+    assert shout == ["CLOSE", "DOOR"], f"only the button may shout: {shout}"
+    return {
+        "clauses": len(clauses),
+        "pauses": pauses,
+        "longest_word": longest,
+        "shouted": shout,
+        "closing_clause": limit,
+    }
+
+
 def selftest() -> int:
     first, second = entry_line(), entry_line()
     assert first == second
@@ -106,7 +135,11 @@ def selftest() -> int:
     assert audit(first)["headroom"] >= 0
     assert punchline_beats(first) == ["place", "villain", "debt", "limit"]
     assert reading_seconds(first) < 12.0
+    delivery = delivery_audit(first)
+    assert delivery["pauses"] == 1
+    assert delivery["closing_clause"] == "and I have limits"
     print(f"selftest ok: {len(first)}/{LIMIT} chars, digest {digest(first)}")
+    print(f"delivery {delivery}")
     print(f"beats {punchline_beats(first)} reads in {reading_seconds(first)}s")
     print(json.dumps(audit(first), indent=2, sort_keys=True))
     return 0
