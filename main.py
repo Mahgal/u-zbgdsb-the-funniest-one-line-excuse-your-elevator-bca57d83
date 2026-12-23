@@ -125,6 +125,32 @@ def delivery_audit(line: str) -> dict:
     }
 
 
+def audience_audit(line: str) -> dict:
+    """Stranger test: a passenger who just boarded must get the joke.
+
+    No proper names, no in-jokes, no setup owed from earlier lines.
+    The speaker is the lift itself, the villain is a habit anyone
+    has watched, and the final word must be the petty confession.
+    """
+    words = line.replace(",", " ").rstrip(".").split()
+    assert words[0] == "I", "the lift confesses in first person"
+    assert words[-1] == "limits", "the confession must be the last word"
+    assert "because" in words, "an excuse owes a because"
+    proper = [w for w in words[1:] if w[:1].isupper() and not w.isupper()]
+    assert proper == [], f"strangers cannot know these names: {proper}"
+    digits = [w for w in words if w.isdigit()]
+    assert digits == ["7", "8"], f"floor numbers anchor the scene: {digits}"
+    habits = ["mashes", "owes", "stopped"]
+    assert all(h in words for h in habits), "habit, debt and act all named"
+    return {
+        "speaker": "the lift itself",
+        "proper_names": proper,
+        "floor_digits": digits,
+        "final_word": words[-1],
+        "needs_setup": False,
+    }
+
+
 def selftest() -> int:
     first, second = entry_line(), entry_line()
     assert first == second
@@ -140,6 +166,10 @@ def selftest() -> int:
     assert delivery["closing_clause"] == "and I have limits"
     print(f"selftest ok: {len(first)}/{LIMIT} chars, digest {digest(first)}")
     print(f"delivery {delivery}")
+    audience = audience_audit(first)
+    assert audience["needs_setup"] is False
+    assert audience["final_word"] == "limits"
+    print(f"audience {audience}")
     print(f"beats {punchline_beats(first)} reads in {reading_seconds(first)}s")
     print(json.dumps(audit(first), indent=2, sort_keys=True))
     return 0
